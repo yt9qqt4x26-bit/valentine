@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Will you be my valentine?</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <style>
+            body {
+                margin: 0;
+                height: 100vh;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                background: linear-gradient(135deg, #ff9a9e, #ffeae4);
+                font-family: Arial, sans-serif;
+                text-align: center;
+                position: relative;
+            }
+            p {
+                color: #000000;
+                
+            }
+            h1 {
+                color: #9b5f6a;
+                padding: 20px;
+            }
+            h2 {
+                color: #ff4d6d;
+                padding: 20px;
+                
+            }
+            button {
+                padding: 12px 20px;
+                margin: 10px;
+                font-size: 16px;
+                border: none;
+                border-radius: 25px;
+                cursor: pointer;
+            }
+            .yes {
+                background-color: #acffa9;
+                color: rgb(0, 0, 0);
+                
+            }
+            .no {
+                background-color: #ff5050;
+                color: rgb(0,0,0);
+            }   
+            box {
+                box-sizing: border-box;
+                background: white;
+                padding: 30px;
+                border-radius: 20px;
+                box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+                max-width: fit-content; 
+                max-height: 800px;
+            }
+            .photoframe {
+                border-radius: 15px;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+                width: 170px;
+                height: auto;
+                margin-top: 20px;
+                transition: transform 0.3s;
+            }
+            .photoframe:hover {
+                transform: scale(1.15);
+                
+            }
+            .collage {
+                display: flex;
+                gap: 0px;
+                justify-content: center;
+                align-items: center;
+                flex-wrap: wrap;
+                padding: 25px;
+            }
+            .rotatr{
+                transform: rotate(-15deg);
+            }
+            .rotatl{
+                transform: rotate(15deg);
+            }
+            .hidden {
+                display: none;
+            }
+
+            .heart {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background-color: #ff4d6d;
+            
+            animation: floatUp 4s linear infinite;
+            opacity: 0.8;
+            z-index: 5;
+            }
+
+            .heart::before,
+            .heart::after {
+            content: "";
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background-color: #ff4d6d;
+            border-radius: 50%;
+            }
+
+            .heart::before {
+            top: -15px;
+            left: 0;
+            }
+
+            .heart::after {
+            left: 15px;
+            top: 0;
+            }
+
+            @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(45deg);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-600px) rotate(45deg);
+                opacity: 0;
+            }
+            }
+
+            
+
+            
+            
+            
+
+        </style>
+    </head>
+    <body>
+        
+            <div class="collage">
+                <img src="1.jpeg" alt="1" class="photoframe hidden" >
+                <img src="2.jpeg" alt="2" class="photoframe rotatr hidden">
+                <img src="3.jpeg" alt="1" class="photoframe rotatl hidden">
+                <img src="4.jpeg" alt="1" class="photoframe hidden">
+                <img src="5.jpeg" alt="1" class="photoframe rotatr hidden">
+            </div>
+            <box>
+        
+                <h2>Will you be my valentine?</h2>
+        <button class="yes" onclick=yesclicked()>Yes!</button>
+        <button class="no" onclick=noclocked()>No</button>
+        <p id="reply"></p>
+        <script>
+            function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+
+            // Random horizontal position
+            heart.style.left = Math.random() * window.innerWidth + "px";
+
+            // Random size
+            const size = 20 + Math.random() * 20;
+            heart.style.width = size + "px";
+            heart.style.height = size + "px";
+            heart.style.animationDuration = 3 + Math.random() * 2 + "s";
+
+            document.body.appendChild(heart);
+
+            // Remove heart after animation
+            setTimeout(() => {
+                heart.remove();
+            }, 4000);
+            }
+
+            // Create multiple hearts every 300ms
+            function startHearts() {
+            setInterval(createHeart, 300);
+            }
+
+            function yesclicked() {
+                document.querySelectorAll('.photoframe').forEach(img => {
+                    img.classList.remove('hidden');
+                    startHearts();
+                });
+
+                document.getElementById("reply").innerText =
+                "I love you so much meri bubu!";
+            }
+            function noclocked() {
+                document.getElementById("reply").innerText =
+                "Grr silly bubu, thats not the right answer!";
+            }
+        </script>
+        </box>
+    </body>
+</html>
